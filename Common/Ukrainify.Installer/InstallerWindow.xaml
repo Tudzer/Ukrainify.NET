@@ -1,0 +1,66 @@
+﻿<Window 
+  x:Class="Ukrainify.Installer.InstallerWindow"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:controls="clr-namespace:Ukrainify.Installer.Controls"
+  mc:Ignorable="d"
+  Title="MainWindow"
+  Height="550"
+  Width="800"
+  ResizeMode="NoResize"
+  WindowStyle="None"
+  WindowStartupLocation="CenterScreen"
+  AllowsTransparency="True"
+  Background="Transparent"
+  KeyboardNavigation.TabNavigation="None"
+>
+  <Grid>
+    <Border
+      Name="Mask"
+      Background="White"
+      CornerRadius="8"
+      RenderOptions.EdgeMode="Aliased"
+    />
+
+    <Grid>
+      <Grid.OpacityMask>
+        <VisualBrush Visual="{Binding ElementName=Mask}" />
+      </Grid.OpacityMask>
+
+      <Border>
+        <Border.Background>
+          <ImageBrush ImageSource="pack://application:,,,/Ukrainify.Installer;component/Images/bg.png" Stretch="Fill"></ImageBrush>
+        </Border.Background>
+      </Border>
+      <Border Background="{StaticResource BgColor}" Opacity=".8" />
+
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="32" />
+          <RowDefinition Height="200" />
+          <RowDefinition />
+          <RowDefinition Height="48" />
+          <RowDefinition Height="100" />
+        </Grid.RowDefinitions>
+
+        <controls:Hero Grid.RowSpan="2" />
+
+        <Image Grid.Row="1" Source="/Branding/logo.png" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="32" />
+
+        <controls:TitleBar />
+
+        <controls:PlayButton Grid.Row="1" />
+
+        <controls:InstallationsList Grid.Row="2" />
+
+        <controls:ToggleLocalizationButton Grid.Row="3" />
+
+        <controls:Tooltip />
+
+        <controls:Toaster x:Name="Toaster" x:FieldModifier="public" Grid.Row="4" />
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

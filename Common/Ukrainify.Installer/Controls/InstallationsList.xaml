@@ -1,0 +1,70 @@
+﻿<UserControl 
+  x:Class="Ukrainify.Installer.Controls.InstallationsList"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:local="clr-namespace:Ukrainify.Installer"
+  xmlns:controls="clr-namespace:Ukrainify.Installer.Controls"
+  mc:Ignorable="d" 
+  d:DesignHeight="108" d:DesignWidth="400"
+  DataContext="{x:Static local:InstallManager.ViewModel}"
+>
+  <StackPanel Orientation="Vertical">
+    <Viewbox StretchDirection="DownOnly" Stretch="Uniform" Margin="16, 0" Height="64">
+      <ContentControl Name="header" FontSize="36" FontFamily="Candara" Foreground="White">
+        <ContentControl.Style>
+          <Style TargetType="{x:Type ContentControl}">
+            <Style.Triggers>
+              <DataTrigger Binding="{Binding Path=Content.Length, FallbackValue=0, TargetNullValue=0}" Value="0">
+                <Setter Property="Content" Value="{StaticResource selectGameVersion}"/>
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </ContentControl.Style>
+      </ContentControl>
+    </Viewbox>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <controls:Spinner Visibility="{Binding IsLocalizing, Converter={StaticResource BooleanToVisibilityConverter}}" />
+      <ItemsControl x:Name="list" ItemsSource="{Binding Installations}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <controls:InstallationButton
+              Style="{StaticResource InstallationButton}"
+              Installation="{Binding}"
+              MouseMove="Platform_MouseMove"
+              MouseLeave="Platform_MouseLeave"
+              Click="Platform_Click"
+              Visibility="{Binding DataContext.IsNotLocalizing, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BooleanToVisibilityConverter}}"
+            >
+              <controls:InstallationButton.Template>
+                <ControlTemplate TargetType="Button">
+                  <Rectangle Name="icon" Fill="White" OpacityMask="{Binding Platform.Icon}" />
+                </ControlTemplate>
+              </controls:InstallationButton.Template>
+            </controls:InstallationButton>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Button
+        x:Name="customFolderButton"
+        MouseMove="Platform_MouseMove"
+        MouseLeave="Platform_MouseLeave"
+        Click="Platform_Click"
+        Style="{StaticResource InstallationButton}"
+        Visibility="{Binding IsNotLocalizing, Converter={StaticResource BooleanToVisibilityConverter}}"
+      >
+        <Button.Template>
+          <ControlTemplate TargetType="Button">
+            <Rectangle Name="icon" Fill="White" OpacityMask="{StaticResource folder_icon}" />
+          </ControlTemplate>
+        </Button.Template>
+      </Button>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

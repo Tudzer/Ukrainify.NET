@@ -1,0 +1,20 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+>
+  <system:String x:Key="customGame">Вказати самостійно</system:String>
+  <system:String x:Key="invalidGameFolder">Невірна директорія або несумісна версія гри</system:String>
+  <system:String x:Key="localization">Українізатор</system:String>
+  <system:String x:Key="localizationRemoved">Дану версію гри відновлено до початкового стану</system:String>
+  <system:String x:Key="localizationRemovalFailed">Не вдалось відновити дану версію гри до початкового стану</system:String>
+  <system:String x:Key="localize">Українізувати</system:String>
+  <system:String x:Key="localized">Дану версію гри українізовано успішно</system:String>
+  <system:String x:Key="localizationFailed">Не вдалось українізувати дану версію гри</system:String>
+  <system:String x:Key="play">Грати</system:String>
+  <system:String x:Key="pleaseWait">Зачекайте, будь ласка</system:String>
+  <system:String x:Key="removeLocalization">Видалити українізацію</system:String>
+  <system:String x:Key="selectGameFolder">Виберіть кореневу директорію гри</system:String>
+  <system:String x:Key="selectGameVersion">Виберіть версію гри</system:String>
+  <system:String x:Key="searchingForGames">Пошук встановлених версій гри...</system:String>
+</ResourceDictionary>
